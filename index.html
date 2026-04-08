@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Scan ❤️</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family:sans-serif;
+  color:white;
+}
+
+/* LOADING */
+#loader {
+  text-align:center;
+  margin-top:200px;
+}
+
+.progress {
+  width:250px;
+  height:6px;
+  background:#333;
+  margin:20px auto;
+}
+
+#bar {
+  height:6px;
+  width:0;
+  background:pink;
+}
+
+.hidden { display:none; }
+
+/* IMAGE FLOAT (MAIN EFFECT) */
+#imageContainer img {
+  position:absolute;
+  width:120px;
+  height:160px;
+  object-fit:cover;
+  border-radius:15px;
+  opacity:0;
+  animation:floatUp 20s linear infinite;
+}
+
+/* FLOAT ANIMATION */
+@keyframes floatUp {
+  0% {
+    transform:translateY(-200px) scale(0.8) rotateY(0deg);
+    opacity:0;
+  }
+  10% {
+    opacity:1;
+  }
+  50% {
+    transform:translateY(50vh) scale(1) rotateY(180deg);
+  }
+  100% {
+    transform:translateY(110vh) scale(0.9) rotateY(360deg);
+    opacity:0;
+  }
+}
+
+/* NAME RAIN */
+.rain span {
+  position:absolute;
+  color:pink;
+  font-size:20px;
+  text-shadow:0 0 10px pink;
+  animation:fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform:translateY(-100px); }
+  to { transform:translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+  <h2>Scan love 🥺💖💖💖</h2>
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+  <p id="percent">0%</p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+  <div id="imageContainer"></div>
+  <div class="rain" id="rain"></div>
+</div>
+
+<script>
+// LOADING
+let bar = document.getElementById("bar");
+let percent = document.getElementById("percent");
+let width = 0;
+
+let loading = setInterval(() => {
+  if (width >= 100) {
+    clearInterval(loading);
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("main").classList.remove("hidden");
+
+    startImages();
+    startRain();
+  } else {
+    width++;
+    bar.style.width = width + "%";
+    percent.innerText = width + "%";
+  }
+}, 40);
+
+
+// IMAGE FLOAT SYSTEM
+function startImages() {
+  const container = document.getElementById("imageContainer");
+
+  let images = [
+    "image/jpg1.jpg","image/jpg2.jpg","image/jpg3.jpg",
+    "image/jpg4.jpg","image/jpg5.jpg","image/photo_2026-04-09_01-03-32.jpg"
+  ];
+
+  images.forEach((src, i) => {
+    let img = document.createElement("img");
+    img.src = src;
+
+    // random position
+    img.style.left = Math.random() * window.innerWidth + "px";
+
+    // delay (lablab)
+    img.style.animationDelay = (i * 3) + "s";
+
+    container.appendChild(img);
+  });
+}
+
+
+// NAME RAIN
+function startRain() {
+  let rain = document.getElementById("rain");
+
+  setInterval(() => {
+    let span = document.createElement("span");
+    span.innerText = "ruweyda ❤️"; // BADAL magaca
+
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    rain.appendChild(span);
+
+    setTimeout(() => span.remove(), 5000);
+
+  }, 200);
+}
+</script>
+
+</body>
+</html>
